@@ -1,0 +1,156 @@
+<!DOCTYPE HTML>
+<html lang="he-IL" dir="rtl">
+<head>
+	<meta charset="UTF-8">
+	<title>חיפוש</title>
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+	<style type="text/css">
+	body{margin:0;}
+	header{display:flex;position:fixed;top:0;right:0;width:100%;background:#fff;height:100px;border-bottom:1px solid #ccc;z-index: 10;}
+	#header-search-btn{margin:auto;}
+	
+	/* Search */
+	#header-search-wrap {
+		background: #eee;
+		display: flex;
+		width: 100%;
+		height: 60px;
+		align-items: center;
+		position:fixed;
+		top: 100px;
+		right: 0;
+		padding: 5px 20px 5px 60px;
+		z-index: 9;
+		visibility: hidden;
+		opacity: 0;
+		-webkit-transform: translate(0, -100%);
+		transform: translate(0, -100%);
+		-webkit-transition: all 0.5s ease;
+		transition: all 0.5s ease;
+	}
+	.search-is-open #header-search-wrap {
+		visibility: visible;
+		opacity: 1;
+		-webkit-transform: translate(0, 0);
+		transform: translate(0, 0);
+	}
+	.btn-close-search {
+		display: flex;
+		width: 40px;
+		height: 40px;
+		align-items: center;
+		justify-content: center;
+	}
+	.top-search-form {
+		margin: 0 auto;
+	}
+	</style>
+</head>
+<body>
+	
+	<header id="site-header">
+	
+		<button 
+		type="button" 
+		id="header-search-btn" 
+		title="פתיחת חיפוש" 
+		aria-label="פתיחת חיפוש" 
+		aria-expanded="false" 
+		aria-controls="header-search-wrap"
+		>
+			<svg width="21" height="22" viewBox="0 0 21 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.21619 0.843002C14.1842 0.843002 18.2162 4.875 18.2162 9.843C18.2162 14.811 14.1842 18.843 9.21619 18.843C4.24819 18.843 0.216187 14.811 0.216187 9.843C0.216187 4.875 4.24819 0.843002 9.21619 0.843002ZM9.21619 16.843C13.0832 16.843 16.2162 13.71 16.2162 9.843C16.2162 5.975 13.0832 2.843 9.21619 2.843C5.34819 2.843 2.21619 5.975 2.21619 9.843C2.21619 13.71 5.34819 16.843 9.21619 16.843ZM16.2162 15.4983L20.5302 19.742L19.1152 21.157L14.8022 16.9123L16.2162 15.4983Z" fill="#648430"/></svg>
+		</button>
+	
+	</header>
+	
+	<div id="header-search-wrap" role="search">
+		<button 
+		type="button" 
+		title="סגירת החיפוש" 
+		aria-label="סגירת החיפוש" 
+		class="btn-close-search" 
+		aria-expanded="false" 
+		aria-controls="header-search-wrap"
+		>
+			<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18.2727 18.9189L0.818037 1.7364C0.663728 1.58449 0.576081 1.37751 0.57438 1.16099C0.572678 0.944465 0.657061 0.736133 0.808964 0.581823C0.960866 0.427514 1.16785 0.339868 1.38437 0.338166C1.6009 0.336465 1.80923 0.420847 1.96354 0.57275L19.4182 17.7553C19.5725 17.9072 19.6602 18.1141 19.6619 18.3307C19.6636 18.5472 19.5792 18.7555 19.4273 18.9098C19.2754 19.0641 19.0684 19.1518 18.8519 19.1535C18.6354 19.1552 18.427 19.0708 18.2727 18.9189Z" fill="white"/><path d="M19.0187 1.8735L1.73302 19.226C1.58021 19.3794 1.37271 19.4659 1.15618 19.4663C0.939652 19.4667 0.731823 19.3811 0.578418 19.2283C0.425012 19.0754 0.338594 18.8679 0.338176 18.6514C0.337758 18.4349 0.423375 18.2271 0.57619 18.0737L17.8619 0.721124C18.0147 0.567718 18.2222 0.481299 18.4387 0.480881C18.6552 0.480463 18.8631 0.56608 19.0165 0.718895C19.1699 0.87171 19.2563 1.07921 19.2567 1.29574C19.2571 1.51227 19.1715 1.7201 19.0187 1.8735Z" fill="white"/></svg>
+		</button>
+		
+		<form action="<?php echo home_url(); ?>" class="top-search-form">
+			<input type="text" name="s" class="top-search-input" placeholder="חיפוש חופשי" required />
+			<button type="submit" class="top-search-submit">
+				<svg width="21" height="22" viewBox="0 0 21 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.21619 0.843002C14.1842 0.843002 18.2162 4.875 18.2162 9.843C18.2162 14.811 14.1842 18.843 9.21619 18.843C4.24819 18.843 0.216187 14.811 0.216187 9.843C0.216187 4.875 4.24819 0.843002 9.21619 0.843002ZM9.21619 16.843C13.0832 16.843 16.2162 13.71 16.2162 9.843C16.2162 5.975 13.0832 2.843 9.21619 2.843C5.34819 2.843 2.21619 5.975 2.21619 9.843C2.21619 13.71 5.34819 16.843 9.21619 16.843ZM16.2162 15.4983L20.5302 19.742L19.1152 21.157L14.8022 16.9123L16.2162 15.4983Z" fill="#648430"/></svg>
+			</button>
+		</form>
+		
+	</div>
+	
+	<script type="text/javascript">
+	// Header Search
+	jQuery('#header-search-btn').click(function(){
+		close_open_search();
+	});
+	jQuery('.btn-close-search').click(function(){
+		close_open_search('close');
+	});
+	function close_open_search(type){
+		if( type == 'close' ) {
+			jQuery('#header-search-btn, .btn-close-search').attr('aria-expanded', false);
+			jQuery('body').removeClass('search-is-open');
+		} else {
+			var ariaExpanded = jQuery('#header-search-btn').attr('aria-expanded') === 'true';
+			jQuery('#header-search-btn, .btn-close-search').attr('aria-expanded', ! ariaExpanded);
+			jQuery('body').toggleClass('search-is-open');
+		}
+		if( jQuery('body').hasClass('search-is-open') ) {
+			setTimeout(function(){
+				jQuery('.btn-close-search').focus();
+			}, 150);
+		} else {
+			jQuery('#header-search-btn').focus();
+		}
+	}
+	jQuery('html').keyup( function( e ) {
+		// Close Search
+		if( e.keyCode == 27 ) { //Esc
+			close_open_search('close');
+		}
+	});
+	// A11y - inner focus
+	document.addEventListener('keydown', function (event) {
+		const body = document.querySelector('body');
+		var innerFocus = false;
+		var boxWrap;
+		
+		// Header Search
+		if ( body.classList.contains('search-is-open') ) { 
+			innerFocus = true;
+			boxWrap = document.querySelector('#header-search-wrap');
+		}
+		
+		
+		if ( innerFocus ) {
+			const focusableElements = boxWrap.querySelectorAll('button, input:not(:disabled):not([type="hidden"]), a, select');
+			const firstElement = focusableElements[0];
+			const lastElement = focusableElements[focusableElements.length - 1];
+
+			if (event.key === 'Tab') {
+				if (event.shiftKey) { // Shift + Tab
+					if (document.activeElement === firstElement) {
+						event.preventDefault();
+						lastElement.focus();
+					}
+				} else { // Tab
+					if (document.activeElement === lastElement) {
+						event.preventDefault();
+						firstElement.focus();
+					}
+				}
+			}
+		}
+	});
+	</script>
+
+
+</body>
+</html>
